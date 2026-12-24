@@ -30,6 +30,27 @@ function my_setup()
 add_action('after_setup_theme', 'my_setup');
 
 /**
+ * 仕事・会社の子ページは親スラッグ付きのテーマテンプレートも検索する。
+ */
+function zm_add_nested_page_templates($templates)
+{
+  $page_uri = get_page_uri(get_queried_object_id());
+  if (!$page_uri) {
+    return $templates;
+  }
+
+  $slugs = explode('/', $page_uri);
+  if (count($slugs) !== 2 || !in_array($slugs[0], ['work', 'company'], true)) {
+    return $templates;
+  }
+
+  // WordPressの既存候補を優先し、汎用のpage.phpより前に追加する。
+  array_splice($templates, -1, 0, 'page-' . implode('-', $slugs) . '.php');
+  return $templates;
+}
+add_filter('page_template_hierarchy', 'zm_add_nested_page_templates');
+
+/**
  * CSSとJavaScriptの読み込み
  *
  * @codex https://wpdocs.osdn.jp/%E3%83%8A%E3%83%93%E3%82%B2%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC
