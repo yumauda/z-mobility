@@ -3,26 +3,375 @@
 .p-mv {
   position: relative;
   overflow-x: clip;
-  padding-top: rem(8);
-  padding-left: rem(8);
-  padding-right: rem(8);
+  padding: 0;
 
   @include mq(md) {
-    padding-top: rem(20);
-    padding-left: rem(20);
-    padding-right: rem(20);
-
+    padding: 0;
   }
 }
 
-.p-mv__row {
+// 人物、車両、波形、コピーをFigmaの同一座標系で重ね、画面幅へ追従させる。
+.p-mv__stage-mobile {
+  aspect-ratio: 375 / 722;
+  background: #eaebef;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.p-mv__mobile-person {
+  aspect-ratio: 260 / 390;
+  grid-area: 1 / 1;
+  margin-left: calc(10 / 375 * 100%);
+  margin-top: calc(29 / 375 * 100vw);
+  width: calc(260 / 375 * 100%);
+  z-index: 3;
+}
+
+.p-mv__mobile-person-img {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.p-mv__mobile-wave-top {
+  aspect-ratio: 1004 / 158;
+  grid-area: 1 / 1;
+  margin-left: calc(-254 / 375 * 100%);
+  margin-top: calc(150 / 375 * 100vw);
+  width: calc(1004 / 375 * 100%);
+  z-index: 2;
+}
+
+.p-mv__mobile-wave-bottom {
+  aspect-ratio: 1004 / 158;
+  grid-area: 1 / 1;
+  margin-left: calc(-454 / 375 * 100%);
+  margin-top: calc(352 / 375 * 100vw);
+  width: calc(1004 / 375 * 100%);
+  z-index: 5;
+}
+
+.p-mv__mobile-wave-img {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.p-mv__mobile-car {
+  aspect-ratio: 359 / 320;
+  border-bottom-left-radius: rem(20);
+  border-bottom-right-radius: rem(20);
+  display: grid;
+  grid-area: 1 / 1;
+  margin-left: calc(8 / 375 * 100%);
+  margin-top: calc(392 / 375 * 100vw);
+  overflow: hidden;
+  width: calc(359 / 375 * 100%);
+  z-index: 4;
+}
+
+.p-mv__mobile-car-img {
+  display: block;
+  grid-area: 1 / 1;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.p-mv__mobile-car-shade {
+  align-self: start;
+  background: linear-gradient(180deg, #eaebef 17.582%, rgba(234, 235, 239, 0) 100%);
+  display: block;
+  grid-area: 1 / 1;
+  height: calc(86 / 320 * 100%);
+  width: 100%;
+}
+
+.p-mv__mobile-title {
+  align-self: start;
+  color: #fff;
+  font-weight: 400;
+  grid-area: 1 / 1;
+  margin-left: calc(21 / 375 * 100%);
+  margin-top: calc(310 / 375 * 100vw);
+  width: calc(333 / 375 * 100%);
+  z-index: 6;
+}
+
+.p-mv__mobile-title-en {
+  display: block;
+  font-family: $special-gothic;
+  font-size: clamp(rem(34), calc(40 / 375 * 100vw), rem(40));
+  line-height: 0.8;
+}
+
+.p-mv__mobile-title-en-indent {
+  display: inline-block;
+  margin-left: calc(38 / 375 * 100vw);
+}
+
+.p-mv__mobile-title-ja {
+  background: #044396;
+  display: block;
+  font-feature-settings: "palt" on;
+  font-size: clamp(rem(22), calc(26 / 375 * 100vw), rem(28));
+  font-weight: 700;
+  line-height: 1.15;
+  margin-left: calc(84 / 375 * 100vw);
+  margin-top: rem(2);
+  padding-left: rem(4);
+  padding-right: rem(4);
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.p-mv__mobile-title-en-last {
+  display: block;
+  font-family: $special-gothic;
+  font-size: clamp(rem(34), calc(40 / 375 * 100vw), rem(40));
+  line-height: 0.8;
+  margin-left: calc(30 / 375 * 100vw);
+  margin-top: rem(2);
+}
+
+.p-mv__mobile-title-en-last-indent {
+  display: inline-block;
+  margin-left: calc(36 / 375 * 100vw);
+}
+
+.p-mv__mobile-credit {
+  color: #044396;
   display: flex;
+  font-weight: 500;
+  gap: rem(4);
+  grid-area: 1 / 1;
+  line-height: 1;
+  margin-left: calc(306 / 375 * 100%);
+  margin-top: calc(217 / 375 * 100vw);
+  z-index: 7;
+}
+
+.p-mv__mobile-credit-name {
+  font-size: rem(13);
+  writing-mode: vertical-rl;
+}
+
+.p-mv__mobile-credit-role {
+  font-size: rem(11);
+  writing-mode: vertical-rl;
+}
+
+// Figmaのレイヤー構成を保ちながら画面幅に追従させるため、PCのFVは同一グリッドへ重ねる。
+.p-mv__stage-pc {
+  @include mq(md) {
+    aspect-ratio: 1440 / 1032;
+    background: #eaebef;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+}
+
+.p-mv__hero-base {
+  @include mq(md) {
+    aspect-ratio: 1;
+    display: grid;
+    grid-area: 1 / 1;
+    width: calc(1000 / 1440 * 100%);
+    z-index: 1;
+  }
+}
+
+.p-mv__hero-base-img {
+  display: block;
+  grid-area: 1 / 1;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.p-mv__hero-base-shade {
+  background: linear-gradient(to left, #eaebef 14.286%, rgba(234, 235, 239, 0) 100%);
+  display: block;
+  grid-area: 1 / 1;
+  height: 100%;
+  margin-left: 59.7%;
+  width: 41.3%;
+}
+
+.p-mv__hero-wave-top {
+  @include mq(md) {
+    aspect-ratio: 2105 / 333;
+    grid-area: 1 / 1;
+    margin-left: calc(-496 / 1440 * 100%);
+    margin-top: calc(44 / 1440 * 100%);
+    width: calc(2105 / 1440 * 100%);
+    z-index: 2;
+  }
+}
+
+.p-mv__hero-wave-top-img {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.p-mv__hero-car {
+  @include mq(md) {
+    aspect-ratio: 1;
+    grid-area: 1 / 1;
+    width: calc(1000 / 1440 * 100%);
+    z-index: 3;
+  }
+}
+
+.p-mv__hero-car-img {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.p-mv__hero-cover {
+  @include mq(md) {
+    aspect-ratio: 392 / 373;
+    grid-area: 1 / 1;
+    margin-left: calc(644 / 1440 * 100%);
+    margin-top: calc(659 / 1440 * 100%);
+    width: calc(392 / 1440 * 100%);
+    z-index: 4;
+  }
+}
+
+.p-mv__hero-cover-img {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.p-mv__hero-wave-bottom {
+  @include mq(md) {
+    aspect-ratio: 2244 / 442;
+    grid-area: 1 / 1;
+    margin-left: calc(-122 / 1440 * 100%);
+    margin-top: calc(569 / 1440 * 100%);
+    width: calc(2244 / 1440 * 100%);
+    z-index: 4;
+  }
+}
+
+.p-mv__hero-wave-bottom-img {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.p-mv__hero-person {
+  @include mq(md) {
+    aspect-ratio: 613 / 920;
+    grid-area: 1 / 1;
+    margin-left: calc(738 / 1440 * 100%);
+    margin-top: calc(80 / 1440 * 100%);
+    width: calc(613 / 1440 * 100%);
+    z-index: 5;
+  }
+}
+
+.p-mv__hero-person-img {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.p-mv__hero-title {
+  @include mq(md) {
+    align-self: start;
+    color: #fff;
+    font-weight: 400;
+    grid-area: 1 / 1;
+    margin-left: calc(20 / 1440 * 100%);
+    margin-top: calc(715 / 1440 * 100%);
+    z-index: 6;
+  }
+}
+
+.p-mv__hero-title-en {
+  @include mq(md) {
+    display: block;
+    font-family: $special-gothic;
+    font-size: clamp(rem(54), calc(100 / 1440 * 100vw), rem(100));
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+
+.p-mv__hero-title-ja {
+  @include mq(md) {
+    background: #044396;
+    display: block;
+    font-feature-settings: "palt" on;
+    font-size: clamp(rem(34), calc(64 / 1440 * 100vw), rem(64));
+    font-weight: 700;
+    line-height: 1.2;
+    margin-left: calc(92 / 1440 * 100vw);
+    margin-top: calc(-1 / 1440 * 100vw);
+    padding-left: rem(4);
+    padding-right: rem(4);
+    width: fit-content;
+  }
+}
+
+.p-mv__hero-title-en-last {
+  @include mq(md) {
+    display: block;
+    font-family: $special-gothic;
+    font-size: clamp(rem(54), calc(100 / 1440 * 100vw), rem(100));
+    line-height: 1;
+    margin-left: calc(157 / 1440 * 100vw);
+    margin-top: calc(-5 / 1440 * 100vw);
+    white-space: nowrap;
+  }
+}
+
+.p-mv__hero-credit {
+  @include mq(md) {
+    align-self: start;
+    color: #044396;
+    font-size: rem(10);
+    font-weight: 500;
+    grid-area: 1 / 1;
+    line-height: 1.4;
+    margin-left: calc(1250 / 1440 * 100%);
+    margin-top: calc(810 / 1440 * 100%);
+    width: rem(130);
+    z-index: 6;
+  }
+}
+
+.p-mv__hero-credit-role {
+  display: block;
+}
+
+.p-mv__hero-credit-name {
+  display: block;
+}
+
+.p-mv__row {
+  display: none;
   flex-direction: column;
   gap: rem(8);
 
   @include mq(md) {
-    gap: rem(20);
-    flex-direction: row;
+    display: none;
   }
 }
 
@@ -62,15 +411,14 @@
 }
 
 .p-mv__titles {
+  display: none;
   position: absolute;
   left: rem(16);
   z-index: 2;
   bottom: rem(176);
 
   @include mq(md) {
-    bottom: rem(56);
-    margin-left: rem(40);
-
+    display: none;
   }
 }
 
@@ -151,6 +499,10 @@
     bottom: rem(-60);
 
   }
+}
+
+.p-mv__ribbon--legacy {
+  display: none;
 }
 
 .p-mv__title-space {

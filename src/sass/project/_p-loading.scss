@@ -1,7 +1,6 @@
 @use "../global" as *;
 
 .p-loading {
-  height: 100vh;
   display: flex;
   overflow: clip;
   align-items: center;
@@ -9,21 +8,21 @@
   background: #044396;
   z-index: 99999;
   position: fixed;
+  bottom: 0;
   top: 0;
+  right: 0;
   left: 0;
-  width: 100%;
   visibility: visible;
 }
 
 
 .p-loading__content {
-  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   gap: rem(20);
-  @include mq(md){
+  @include mq(md) {
     gap: rem(32);
     
   }
@@ -42,7 +41,7 @@
   }
 }
 
-.p-loading__img img {
+.p-loading__logo {
   width: 100%;
   height: auto;
   object-fit: cover;

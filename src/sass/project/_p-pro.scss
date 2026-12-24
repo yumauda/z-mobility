@@ -1,7 +1,7 @@
 @use "../global" as *;
 
 .p-pro {
-  padding-top: rem(80);
+  padding-top: 0;
   padding-bottom: rem(37);
   overflow-x: clip;
   position: relative;
@@ -29,22 +29,56 @@
 }
 
 .p-pro__content {
+  --p-pro-catch-offset: min(calc(32 / 335 * 100%), #{rem(32)});
+  display: grid;
   position: relative;
 
   @include mq(md) {
+    --p-pro-catch-offset: 0;
     display: flex;
 
+  }
+}
+
+.p-pro__left {
+  display: grid;
+  grid-area: 1 / 1;
+  z-index: 2;
+
+  @include mq(md) {
+    display: block;
+    flex-shrink: 0;
+    grid-area: auto;
+    width: rem(856);
   }
 }
 
 .p-pro__catch {
   display: flex;
   flex-direction: column;
-  gap: rem(12);
+  grid-area: 1 / 1;
+  margin-top: var(--p-pro-catch-offset);
 
   @include mq(md) {
-    gap: rem(32);
+    grid-area: auto;
+    margin-top: 0;
 
+  }
+}
+
+.p-pro__catch-mobile {
+  display: inline;
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.p-pro__catch-pc {
+  display: none;
+
+  @include mq(md) {
+    display: inline;
   }
 }
 
@@ -52,15 +86,25 @@
 .p-pro__catch-group {
   display: flex;
   flex-direction: column;
-  gap: rem(8);
+}
+
+.p-pro__catch-group--lower {
+  margin-top: rem(12);
+
+  @include mq(md) {
+    margin-top: rem(32);
+  }
 }
 
 .p-pro__catch-line {
   width: fit-content;
   white-space: nowrap;
   color: #fff;
-  padding: rem(4) rem(2);
-  font-size: rem(24);
+  padding-bottom: rem(2);
+  padding-left: rem(2);
+  padding-right: rem(2);
+  padding-top: rem(6);
+  font-size: clamp(rem(24), calc(24 / 335 * (100vw - rem(40))), rem(40));
   font-weight: 700;
   line-height: 1;
   position: relative;
@@ -72,14 +116,12 @@
   }
 }
 
-.p-pro__catch-line:nth-child(2) {
-  margin-top: rem(-7);
+.p-pro__catch-line--tight {
+  margin-top: rem(1);
 
   @include mq(md) {
-    margin-top: rem(-8);
-
+    margin-top: rem(4);
   }
-
 }
 
 .p-pro__catch-line::before {
@@ -93,15 +135,34 @@
 }
 
 .p-pro__texts {
-  margin-top: rem(80);
   display: flex;
   flex-direction: column;
   gap: rem(16);
+  grid-area: 1 / 1;
+  margin-top: calc(var(--p-pro-catch-offset) + (308 / 335 * 100%));
 
   @include mq(md) {
+    grid-area: auto;
+    margin-top: rem(80);
     max-width: rem(1060);
     width: 100%;
 
+  }
+}
+
+.p-pro__texts--mobile {
+  display: flex;
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.p-pro__texts--pc {
+  display: none;
+
+  @include mq(md) {
+    display: flex;
   }
 }
 
@@ -203,7 +264,7 @@
 
 .p-pro__text {
   color: #1a1a1a;
-  font-size: rem(16);
+  font-size: rem(14);
   font-weight: 500;
   line-height: 2;
 
@@ -213,32 +274,174 @@
   }
 }
 
-.p-pro__img {}
-
-
-.p-pro__img img {
+.p-pro__mark-mobile-img {
+  display: block;
   width: 100%;
   height: auto;
   object-fit: cover;
   object-position: center center;
 }
 
-.p-pro__right {
-  position: absolute;
-  top: rem(-48);
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  z-index: -3;
+.p-pro__count-pc {
+  display: none;
 
   @include mq(md) {
+    display: inline;
+  }
+}
+
+.p-pro__count-mobile {
+  display: inline;
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.p-pro__img--mobile {
+  display: none;
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+// 人物、Zマーク、クレジットをFigmaの同一座標系で扱うため、スマートフォンでは同一グリッドへ重ねる。
+.p-pro__visual-mobile {
+  aspect-ratio: 335 / 685;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.p-pro__mark-mobile {
+  aspect-ratio: 328 / 240;
+  grid-area: 1 / 1;
+  margin-left: calc(3 / 335 * 100%);
+  margin-top: calc(var(--p-pro-catch-offset) + (189 / 335 * 100%));
+  width: calc(328 / 335 * 100%);
+  z-index: 1;
+}
+
+.p-pro__portrait-mobile {
+  aspect-ratio: 168 / 287;
+  grid-area: 1 / 1;
+  margin-left: calc(187 / 335 * 100%);
+  margin-top: calc(var(--p-pro-catch-offset) + (27 / 335 * 100%));
+  width: calc(168 / 335 * 100%);
+  z-index: 2;
+}
+
+.p-pro__portrait-mobile-img {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.p-pro__credit-mobile {
+  color: #747578;
+  font-size: rem(11);
+  font-weight: 500;
+  grid-area: 1 / 1;
+  line-height: 1.4;
+  margin-left: calc(109 / 335 * 100%);
+  margin-top: calc(var(--p-pro-catch-offset) + (212 / 335 * 100%));
+  width: rem(110);
+  z-index: 3;
+}
+
+// 人物、Zマーク、クレジットをFigmaの同一座標系で扱うため、PCのみ同一グリッドへ重ねる。
+.p-pro__visual-pc {
+  display: none;
+
+  @include mq(md) {
+    aspect-ratio: 695 / 1048;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    width: 100%;
+  }
+}
+
+.p-pro__mark-pc {
+  @include mq(md) {
+    aspect-ratio: 695 / 507;
+    grid-area: 1 / 1;
+    margin-top: rem(385);
+    width: 100%;
+    z-index: 1;
+  }
+}
+
+.p-pro__mark-pc-img {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.p-pro__portrait-pc {
+  @include mq(md) {
+    aspect-ratio: 612 / 918;
+    grid-area: 1 / 1;
+    margin-left: rem(13);
+    margin-top: rem(254);
+    width: rem(612);
+    z-index: 2;
+  }
+}
+
+.p-pro__portrait-pc-img {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.p-pro__credit-pc {
+  @include mq(md) {
+    color: #044396;
+    font-size: rem(10);
+    font-weight: 500;
+    grid-area: 1 / 1;
+    line-height: 1.4;
+    margin-left: rem(495);
+    margin-top: rem(802);
+    width: rem(130);
+    z-index: 3;
+  }
+}
+
+.p-pro__credit-role {
+  display: block;
+}
+
+.p-pro__credit-name {
+  display: block;
+}
+
+.p-pro__right {
+  grid-area: 1 / 1;
+  width: 100%;
+  z-index: 1;
+
+  @include mq(md) {
+    grid-area: auto;
     top: initial;
     left: initial;
     transform: initial;
     position: static;
     width: rem(695);
-    margin-left: rem(-310);
+    flex-shrink: 0;
+    margin-left: rem(-201);
     margin-top: rem(96);
     margin-right: rem(-140);
+    z-index: 3;
   }
 }

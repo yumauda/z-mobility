@@ -1,6 +1,7 @@
 @use "../global" as *;
 
 .p-front-work {
+  background-color: #eaebef;
   position: relative;
   z-index: 2;
   overflow-x: clip;
@@ -56,13 +57,16 @@
 }
 
 .p-front-work__bg {
+  max-width: rem(600);
   position: absolute;
+  right: 0;
+  top: 0;
   width: 100%;
   z-index: -1;
 
   @include mq(md) {
+    max-width: none;
     top: rem(-180);
-
   }
 }
 
@@ -70,9 +74,11 @@
   display: flex;
   flex-direction: column;
   gap: rem(8);
+  padding-top: clamp(rem(0), calc((100vw - #{rem(375)}) * 0.12), rem(27));
 
   @include mq(md) {
     gap: rem(12);
+    padding-top: 0;
   }
 }
 
@@ -113,7 +119,7 @@
   font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1;
-  font-size: rem(48);
+  font-size: clamp(rem(48), calc(48 / 375 * 100vw), rem(60));
 
   @include mq(md) {
     font-size: rem(96);
@@ -121,7 +127,7 @@
 }
 
 .p-front-work__cards {
-  margin-top: rem(32);
+  margin-top: clamp(rem(32), calc(32 / 375 * 100vw), rem(51.2));
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
